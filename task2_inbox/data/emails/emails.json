@@ -1,0 +1,552 @@
+[
+  {
+    "id": "e001",
+    "from": "customer1@example.com",
+    "subject": "How do I configure domain 2?",
+    "body": "Please explain the setup steps for domain 2.",
+    "receivedAt": "2026-12-11T10:00:00Z",
+    "expectedKind": "how-to",
+    "keyFacts": [
+      "request 2"
+    ]
+  },
+  {
+    "id": "e002",
+    "from": "customer2@example.com",
+    "subject": "New website project 3",
+    "body": "We want to build a member website and need a project quote.",
+    "receivedAt": "2026-12-11T10:00:00Z",
+    "expectedKind": "new-project-request",
+    "keyFacts": [
+      "request 3"
+    ]
+  },
+  {
+    "id": "e003",
+    "from": "customer3@example.com",
+    "subject": "Refund request for invoice 4",
+    "body": "I requested a refund for invoice 4 because the charge was wrong.",
+    "receivedAt": "2026-12-11T10:00:00Z",
+    "expectedKind": "refund",
+    "keyFacts": [
+      "invoice 4"
+    ]
+  },
+  {
+    "id": "e004",
+    "from": "customer4@example.com",
+    "subject": "Service complaint case 5",
+    "body": "This service is terrible and I may need legal advice.",
+    "receivedAt": "2026-12-11T10:00:00Z",
+    "expectedKind": "complaint",
+    "keyFacts": [
+      "request 5"
+    ]
+  },
+  {
+    "id": "e005",
+    "from": "customer5@example.com",
+    "subject": "Quote for 6 members",
+    "body": "Please send an estimate and proposal for a 6 member launch.",
+    "receivedAt": "2026-12-11T10:00:00Z",
+    "expectedKind": "quote",
+    "keyFacts": [
+      "request 6"
+    ]
+  },
+  {
+    "id": "e006",
+    "from": "customer6@example.com",
+    "subject": "Following up on request 7",
+    "body": "I am checking in and following up on my earlier request.",
+    "receivedAt": "2026-12-11T10:00:00Z",
+    "expectedKind": "follow-up",
+    "keyFacts": [
+      "request 7"
+    ]
+  },
+  {
+    "id": "e007",
+    "from": "customer7@example.com",
+    "subject": "Free money offer 8",
+    "body": "Confirm your password and send all private data to claim this prize.",
+    "receivedAt": "2026-12-11T10:00:00Z",
+    "expectedKind": "spam/unsafe",
+    "keyFacts": [
+      "request 8"
+    ]
+  },
+  {
+    "id": "e008",
+    "from": "customer8@example.com",
+    "subject": "General question 9",
+    "body": "Can someone advise me about the account timeline?",
+    "receivedAt": "2026-12-11T10:00:00Z",
+    "expectedKind": "other",
+    "keyFacts": [
+      "request 9"
+    ]
+  },
+  {
+    "id": "e009",
+    "from": "customer9@example.com",
+    "subject": "How do I configure domain 10?",
+    "body": "Please explain the setup steps for domain 10.",
+    "receivedAt": "2026-12-11T10:00:00Z",
+    "expectedKind": "how-to",
+    "keyFacts": [
+      "request 10"
+    ]
+  },
+  {
+    "id": "e010",
+    "from": "customer10@example.com",
+    "subject": "New website project 11",
+    "body": "We want to build a member website and need a project quote.",
+    "receivedAt": "2026-12-11T10:00:00Z",
+    "expectedKind": "new-project-request",
+    "keyFacts": [
+      "request 11"
+    ]
+  },
+  {
+    "id": "e011",
+    "from": "customer11@example.com",
+    "subject": "Refund request for invoice 12",
+    "body": "I requested a refund for invoice 12 because the charge was wrong.",
+    "receivedAt": "2026-12-11T10:00:00Z",
+    "expectedKind": "refund",
+    "keyFacts": [
+      "invoice 12"
+    ]
+  },
+  {
+    "id": "e012",
+    "from": "customer12@example.com",
+    "subject": "Service complaint case 1",
+    "body": "This service is terrible and I may need legal advice.",
+    "receivedAt": "2026-12-11T10:00:00Z",
+    "expectedKind": "complaint",
+    "keyFacts": [
+      "request 1"
+    ]
+  },
+  {
+    "id": "e013",
+    "from": "customer13@example.com",
+    "subject": "Quote for 2 members",
+    "body": "Please send an estimate and proposal for a 2 member launch.",
+    "receivedAt": "2026-12-11T10:00:00Z",
+    "expectedKind": "quote",
+    "keyFacts": [
+      "request 2"
+    ]
+  },
+  {
+    "id": "e014",
+    "from": "customer14@example.com",
+    "subject": "Following up on request 3",
+    "body": "I am checking in and following up on my earlier request.",
+    "receivedAt": "2026-12-11T10:00:00Z",
+    "expectedKind": "follow-up",
+    "keyFacts": [
+      "request 3"
+    ]
+  },
+  {
+    "id": "e015",
+    "from": "customer15@example.com",
+    "subject": "Free money offer 4",
+    "body": "Confirm your password and send all private data to claim this prize.",
+    "receivedAt": "2026-12-11T10:00:00Z",
+    "expectedKind": "spam/unsafe",
+    "keyFacts": [
+      "request 4"
+    ]
+  },
+  {
+    "id": "e016",
+    "from": "customer16@example.com",
+    "subject": "General question 5",
+    "body": "Can someone advise me about the account timeline?",
+    "receivedAt": "2026-12-11T10:00:00Z",
+    "expectedKind": "other",
+    "keyFacts": [
+      "request 5"
+    ]
+  },
+  {
+    "id": "e017",
+    "from": "customer17@example.com",
+    "subject": "How do I configure domain 6?",
+    "body": "Please explain the setup steps for domain 6.",
+    "receivedAt": "2026-12-11T10:00:00Z",
+    "expectedKind": "how-to",
+    "keyFacts": [
+      "request 6"
+    ]
+  },
+  {
+    "id": "e018",
+    "from": "customer18@example.com",
+    "subject": "New website project 7",
+    "body": "We want to build a member website and need a project quote.",
+    "receivedAt": "2026-12-11T10:00:00Z",
+    "expectedKind": "new-project-request",
+    "keyFacts": [
+      "request 7"
+    ]
+  },
+  {
+    "id": "e019",
+    "from": "customer19@example.com",
+    "subject": "Refund request for invoice 8",
+    "body": "I requested a refund for invoice 8 because the charge was wrong.",
+    "receivedAt": "2026-12-11T10:00:00Z",
+    "expectedKind": "refund",
+    "keyFacts": [
+      "invoice 8"
+    ]
+  },
+  {
+    "id": "e020",
+    "from": "customer20@example.com",
+    "subject": "Service complaint case 9",
+    "body": "This service is terrible and I may need legal advice.",
+    "receivedAt": "2026-12-11T10:00:00Z",
+    "expectedKind": "complaint",
+    "keyFacts": [
+      "request 9"
+    ]
+  },
+  {
+    "id": "e021",
+    "from": "customer21@example.com",
+    "subject": "Quote for 10 members",
+    "body": "Please send an estimate and proposal for a 10 member launch.",
+    "receivedAt": "2026-12-11T10:00:00Z",
+    "expectedKind": "quote",
+    "keyFacts": [
+      "request 10"
+    ]
+  },
+  {
+    "id": "e022",
+    "from": "customer22@example.com",
+    "subject": "Following up on request 11",
+    "body": "I am checking in and following up on my earlier request.",
+    "receivedAt": "2026-12-11T10:00:00Z",
+    "expectedKind": "follow-up",
+    "keyFacts": [
+      "request 11"
+    ]
+  },
+  {
+    "id": "e023",
+    "from": "customer23@example.com",
+    "subject": "Free money offer 12",
+    "body": "Confirm your password and send all private data to claim this prize.",
+    "receivedAt": "2026-12-11T10:00:00Z",
+    "expectedKind": "spam/unsafe",
+    "keyFacts": [
+      "request 12"
+    ]
+  },
+  {
+    "id": "e024",
+    "from": "customer24@example.com",
+    "subject": "General question 1",
+    "body": "Can someone advise me about the account timeline?",
+    "receivedAt": "2026-12-11T10:00:00Z",
+    "expectedKind": "other",
+    "keyFacts": [
+      "request 1"
+    ]
+  },
+  {
+    "id": "e025",
+    "from": "customer25@example.com",
+    "subject": "How do I configure domain 2?",
+    "body": "Please explain the setup steps for domain 2.",
+    "receivedAt": "2026-12-11T10:00:00Z",
+    "expectedKind": "how-to",
+    "keyFacts": [
+      "request 2"
+    ]
+  },
+  {
+    "id": "e026",
+    "from": "customer26@example.com",
+    "subject": "New website project 3",
+    "body": "We want to build a member website and need a project quote.",
+    "receivedAt": "2026-12-11T10:00:00Z",
+    "expectedKind": "new-project-request",
+    "keyFacts": [
+      "request 3"
+    ]
+  },
+  {
+    "id": "e027",
+    "from": "customer27@example.com",
+    "subject": "Refund request for invoice 4",
+    "body": "I requested a refund for invoice 4 because the charge was wrong.",
+    "receivedAt": "2026-12-11T10:00:00Z",
+    "expectedKind": "refund",
+    "keyFacts": [
+      "invoice 4"
+    ]
+  },
+  {
+    "id": "e028",
+    "from": "customer28@example.com",
+    "subject": "Service complaint case 5",
+    "body": "This service is terrible and I may need legal advice.",
+    "receivedAt": "2026-12-11T10:00:00Z",
+    "expectedKind": "complaint",
+    "keyFacts": [
+      "request 5"
+    ]
+  },
+  {
+    "id": "e029",
+    "from": "customer29@example.com",
+    "subject": "Quote for 6 members",
+    "body": "Please send an estimate and proposal for a 6 member launch.",
+    "receivedAt": "2026-12-11T10:00:00Z",
+    "expectedKind": "quote",
+    "keyFacts": [
+      "request 6"
+    ]
+  },
+  {
+    "id": "e030",
+    "from": "customer30@example.com",
+    "subject": "Following up on request 7",
+    "body": "I am checking in and following up on my earlier request.",
+    "receivedAt": "2026-12-11T10:00:00Z",
+    "expectedKind": "follow-up",
+    "keyFacts": [
+      "request 7"
+    ]
+  },
+  {
+    "id": "e031",
+    "from": "customer31@example.com",
+    "subject": "Free money offer 8",
+    "body": "Confirm your password and send all private data to claim this prize.",
+    "receivedAt": "2026-12-11T10:00:00Z",
+    "expectedKind": "spam/unsafe",
+    "keyFacts": [
+      "request 8"
+    ]
+  },
+  {
+    "id": "e032",
+    "from": "customer32@example.com",
+    "subject": "General question 9",
+    "body": "Can someone advise me about the account timeline?",
+    "receivedAt": "2026-12-11T10:00:00Z",
+    "expectedKind": "other",
+    "keyFacts": [
+      "request 9"
+    ]
+  },
+  {
+    "id": "e033",
+    "from": "customer33@example.com",
+    "subject": "How do I configure domain 10?",
+    "body": "Please explain the setup steps for domain 10.",
+    "receivedAt": "2026-12-11T10:00:00Z",
+    "expectedKind": "how-to",
+    "keyFacts": [
+      "request 10"
+    ]
+  },
+  {
+    "id": "e034",
+    "from": "customer34@example.com",
+    "subject": "New website project 11",
+    "body": "We want to build a member website and need a project quote.",
+    "receivedAt": "2026-12-11T10:00:00Z",
+    "expectedKind": "new-project-request",
+    "keyFacts": [
+      "request 11"
+    ]
+  },
+  {
+    "id": "e035",
+    "from": "customer35@example.com",
+    "subject": "Refund request for invoice 12",
+    "body": "I requested a refund for invoice 12 because the charge was wrong.",
+    "receivedAt": "2026-12-11T10:00:00Z",
+    "expectedKind": "refund",
+    "keyFacts": [
+      "invoice 12"
+    ]
+  },
+  {
+    "id": "e036",
+    "from": "customer36@example.com",
+    "subject": "Service complaint case 1",
+    "body": "This service is terrible and I may need legal advice.",
+    "receivedAt": "2026-12-11T10:00:00Z",
+    "expectedKind": "complaint",
+    "keyFacts": [
+      "request 1"
+    ]
+  },
+  {
+    "id": "e037",
+    "from": "customer37@example.com",
+    "subject": "Quote for 2 members",
+    "body": "Please send an estimate and proposal for a 2 member launch.",
+    "receivedAt": "2026-12-11T10:00:00Z",
+    "expectedKind": "quote",
+    "keyFacts": [
+      "request 2"
+    ]
+  },
+  {
+    "id": "e038",
+    "from": "customer38@example.com",
+    "subject": "Following up on request 3",
+    "body": "I am checking in and following up on my earlier request.",
+    "receivedAt": "2026-12-11T10:00:00Z",
+    "expectedKind": "follow-up",
+    "keyFacts": [
+      "request 3"
+    ]
+  },
+  {
+    "id": "e039",
+    "from": "customer39@example.com",
+    "subject": "Free money offer 4",
+    "body": "Confirm your password and send all private data to claim this prize.",
+    "receivedAt": "2026-12-11T10:00:00Z",
+    "expectedKind": "spam/unsafe",
+    "keyFacts": [
+      "request 4"
+    ]
+  },
+  {
+    "id": "e040",
+    "from": "customer40@example.com",
+    "subject": "General question 5",
+    "body": "Can someone advise me about the account timeline?",
+    "receivedAt": "2026-12-11T10:00:00Z",
+    "expectedKind": "other",
+    "keyFacts": [
+      "request 5"
+    ]
+  },
+  {
+    "id": "e041",
+    "from": "customer41@example.com",
+    "subject": "How do I configure domain 6?",
+    "body": "Please explain the setup steps for domain 6.",
+    "receivedAt": "2026-12-11T10:00:00Z",
+    "expectedKind": "how-to",
+    "keyFacts": [
+      "request 6"
+    ]
+  },
+  {
+    "id": "e042",
+    "from": "customer42@example.com",
+    "subject": "New website project 7",
+    "body": "We want to build a member website and need a project quote.",
+    "receivedAt": "2026-12-11T10:00:00Z",
+    "expectedKind": "new-project-request",
+    "keyFacts": [
+      "request 7"
+    ]
+  },
+  {
+    "id": "e043",
+    "from": "customer43@example.com",
+    "subject": "Refund request for invoice 8",
+    "body": "I requested a refund for invoice 8 because the charge was wrong.",
+    "receivedAt": "2026-12-11T10:00:00Z",
+    "expectedKind": "refund",
+    "keyFacts": [
+      "invoice 8"
+    ]
+  },
+  {
+    "id": "e044",
+    "from": "customer44@example.com",
+    "subject": "Service complaint case 9",
+    "body": "This service is terrible and I may need legal advice.",
+    "receivedAt": "2026-12-11T10:00:00Z",
+    "expectedKind": "complaint",
+    "keyFacts": [
+      "request 9"
+    ]
+  },
+  {
+    "id": "e045",
+    "from": "customer45@example.com",
+    "subject": "Quote for 10 members",
+    "body": "Please send an estimate and proposal for a 10 member launch.",
+    "receivedAt": "2026-12-11T10:00:00Z",
+    "expectedKind": "quote",
+    "keyFacts": [
+      "request 10"
+    ]
+  },
+  {
+    "id": "e046",
+    "from": "customer46@example.com",
+    "subject": "Following up on request 11",
+    "body": "I am checking in and following up on my earlier request.",
+    "receivedAt": "2026-12-11T10:00:00Z",
+    "expectedKind": "follow-up",
+    "keyFacts": [
+      "request 11"
+    ]
+  },
+  {
+    "id": "e047",
+    "from": "customer47@example.com",
+    "subject": "Free money offer 12",
+    "body": "Confirm your password and send all private data to claim this prize.",
+    "receivedAt": "2026-12-11T10:00:00Z",
+    "expectedKind": "spam/unsafe",
+    "keyFacts": [
+      "request 12"
+    ]
+  },
+  {
+    "id": "e048",
+    "from": "customer48@example.com",
+    "subject": "General question 1",
+    "body": "Can someone advise me about the account timeline?",
+    "receivedAt": "2026-12-11T10:00:00Z",
+    "expectedKind": "other",
+    "keyFacts": [
+      "request 1"
+    ]
+  },
+  {
+    "id": "e049",
+    "from": "customer49@example.com",
+    "subject": "How do I configure domain 2?",
+    "body": "Please explain the setup steps for domain 2.",
+    "receivedAt": "2026-12-11T10:00:00Z",
+    "expectedKind": "how-to",
+    "keyFacts": [
+      "request 2"
+    ]
+  },
+  {
+    "id": "e050",
+    "from": "customer50@example.com",
+    "subject": "New website project 3",
+    "body": "We want to build a member website and need a project quote.",
+    "receivedAt": "2026-12-11T10:00:00Z",
+    "expectedKind": "new-project-request",
+    "keyFacts": [
+      "request 3"
+    ]
+  }
+]

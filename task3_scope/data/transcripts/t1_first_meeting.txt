@@ -1,0 +1,6 @@
+00:00 Client: We need a mobile-friendly member website.
+00:20 Consultant: Which features matter most?
+00:35 Client: Members need accounts, billing, and custom domains.
+01:10 Client: We also need email notifications for renewals.
+01:45 Consultant: Is a public marketing page required?
+02:00 Client: Yes, plus a member dashboard.

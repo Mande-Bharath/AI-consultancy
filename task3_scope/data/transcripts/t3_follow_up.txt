@@ -1,0 +1,5 @@
+00:00 Client: The member website scope is unchanged, except we are adding one mobile app link.
+00:25 Consultant: What is being removed?
+00:35 Client: Remove custom domain setup from the launch scope.
+01:10 Client: Keep member accounts and billing.
+01:30 Client: Email notifications will be out of scope until a later quote.

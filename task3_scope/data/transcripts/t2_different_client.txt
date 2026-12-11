@@ -1,0 +1,6 @@
+00:00 Client: We run a design studio and need a quote system.
+00:18 Consultant: Should customers submit project details?
+00:30 Client: Yes, with custom quotes and payment collection.
+01:00 Client: We need billing, email notifications, and a mobile-friendly portal.
+01:25 Consultant: Will staff manage member accounts?
+01:40 Client: No, only submitters and internal staff need accounts.

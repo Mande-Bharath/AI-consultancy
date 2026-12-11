@@ -1,0 +1,36 @@
+services:
+  task1:
+    build:
+      context: ./task1_brain
+    environment:
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      TASK1_API_KEY: ${TASK1_API_KEY:-replace-me-for-local-development}
+    ports:
+      - "8000:8000"
+    volumes:
+      - task1_data:/data
+
+  task2:
+    build:
+      context: ./task2_inbox
+    environment:
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      TASK1_BASE_URL: ${TASK1_BASE_URL:-http://task1:8000}
+    ports:
+      - "3000:3000"
+    depends_on:
+      - task1
+
+  task3:
+    build:
+      context: ./task3_scope
+    environment:
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      TASK1_BASE_URL: ${TASK1_BASE_URL:-http://task1:8000}
+    ports:
+      - "8001:8001"
+    depends_on:
+      - task1
+
+volumes:
+  task1_data:

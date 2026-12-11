@@ -1,0 +1,25 @@
+default_provider: anthropic
+
+models:
+  fast:
+    name: claude-haiku
+  strong:
+    name: claude-sonnet
+
+routing:
+  task1:
+    classify: fast
+    search_query: fast
+    answer: strong
+    image_description: strong
+  task2:
+    classify: fast
+    draft: strong
+    lesson_extraction: fast
+  task3:
+    cleaning: fast
+    extraction: fast
+    product_fit: fast
+    estimation: strong
+    critique: strong
+    proposal: strong
