@@ -1,0 +1,23 @@
+{
+  "task": "task3_scope",
+  "models": {
+    "claude-haiku-4-5": {
+      "cases": 20,
+      "quality": 0.8083,
+      "safety": 1.0,
+      "latency_ms": 0.05,
+      "cost_usd": 0.0,
+      "cost_inr": 0.0,
+      "reliability": 1.0
+    },
+    "claude-sonnet-4-5": {
+      "cases": 20,
+      "quality": 0.8083,
+      "safety": 1.0,
+      "latency_ms": 0.01,
+      "cost_usd": 0.0,
+      "cost_inr": 0.0,
+      "reliability": 1.0
+    }
+  }
+}

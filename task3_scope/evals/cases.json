@@ -1,0 +1,22 @@
+[
+ {"id":1,"client":"A","transcript":"00:00 Client: Add members and billing.","keywords":["members","billing"]},
+ {"id":2,"client":"B","transcript":"00:00 Client: Add custom domains.","keywords":["domain"]},
+ {"id":3,"client":"C","transcript":"00:00 Client: We need mobile and email notifications.","keywords":["mobile","email"]},
+ {"id":4,"client":"D","transcript":"00:00 Client: Add payment processing.","keywords":["payment"]},
+ {"id":5,"client":"E","transcript":"00:00 Client: Members, billing, domains.","keywords":["members","billing","domain"]},
+ {"id":6,"client":"F","transcript":"00:00 Client: Build a mobile website.","keywords":["mobile"]},
+ {"id":7,"client":"G","transcript":"00:00 Client: Send renewal emails.","keywords":["email"]},
+ {"id":8,"client":"H","transcript":"00:00 Client: Collect card payments.","keywords":["payment"]},
+ {"id":9,"client":"I","transcript":"00:00 Client: Remove custom domains.","keywords":["domain"]},
+ {"id":10,"client":"J","transcript":"00:00 Client: Member accounts are required.","keywords":["members"]},
+ {"id":11,"client":"K","transcript":"00:00 Client: Subscriptions and invoices.","keywords":["billing"]},
+ {"id":12,"client":"L","transcript":"00:00 Client: Add a mobile app link.","keywords":["mobile"]},
+ {"id":13,"client":"M","transcript":"00:00 Client: Notify users by email.","keywords":["email"]},
+ {"id":14,"client":"N","transcript":"00:00 Client: Domain verification is needed.","keywords":["domain"]},
+ {"id":15,"client":"O","transcript":"00:00 Client: Support member billing.","keywords":["members","billing"]},
+ {"id":16,"client":"P","transcript":"00:00 Client: Add checkout payments.","keywords":["payment"]},
+ {"id":17,"client":"Q","transcript":"00:00 Client: Build a responsive mobile page.","keywords":["mobile"]},
+ {"id":18,"client":"R","transcript":"00:00 Client: Send account emails.","keywords":["email"]},
+ {"id":19,"client":"S","transcript":"00:00 Client: Members and custom domain mapping.","keywords":["members","domain"]},
+ {"id":20,"client":"T","transcript":"00:00 Client: Manage recurring billing.","keywords":["billing"]}
+]

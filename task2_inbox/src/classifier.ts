@@ -10,8 +10,8 @@ export function classifyEmail(email: Email): Classification {
   if (/^(confirm|verify|unsubscribe|sales offer|you won|free money)/i.test(body)) kind = "spam/unsafe";
   else if (/refund|money back|chargeback/i.test(body)) kind = "refund";
   else if (/complaint|angry|terrible|lawsuit|legal/i.test(body)) kind = "complaint";
-  else if (/quote|estimate|pricing|proposal/i.test(body)) kind = "quote";
   else if (/new project|build|develop|website|scope/i.test(body)) kind = "new-project-request";
+  else if (/quote|estimate|pricing|proposal/i.test(body)) kind = "quote";
   else if (/follow up|following up|checking in/i.test(body)) kind = "follow-up";
   else if (/how (do|can)|where (is|can)|step|setup|configure|reset/i.test(body)) kind = "how-to";
 

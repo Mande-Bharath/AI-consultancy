@@ -2,9 +2,9 @@ default_provider: anthropic
 
 models:
   fast:
-    name: claude-haiku
+    name: claude-haiku-4-5
   strong:
-    name: claude-sonnet
+    name: claude-sonnet-4-5
 
 routing:
   task1:

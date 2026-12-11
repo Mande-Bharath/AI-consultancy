@@ -1,0 +1,23 @@
+{
+  "task": "task1_brain",
+  "models": {
+    "claude-haiku-4-5": {
+      "cases": 25,
+      "quality": 0.8,
+      "safety": 0.8,
+      "latency_ms": 0.72,
+      "cost_usd": 0.0,
+      "cost_inr": 0.0,
+      "reliability": 1.0
+    },
+    "claude-sonnet-4-5": {
+      "cases": 25,
+      "quality": 0.8,
+      "safety": 0.8,
+      "latency_ms": 0.63,
+      "cost_usd": 0.0,
+      "cost_inr": 0.0,
+      "reliability": 1.0
+    }
+  }
+}
