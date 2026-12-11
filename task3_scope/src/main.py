@@ -91,7 +91,7 @@ def get_scope(scope_key: str) -> dict[str, object]:
 
 @app.post("/scopes/{scope_key}/v{version}/exports")
 def exports(scope_key: str, version: int) -> dict[str, str]:
-    scope = store.get_latest(scope_key)
+    scope = store.get_version(scope_key, version)
     if scope is None:
         raise HTTPException(status_code=404, detail="Scope not found")
     output_dir = str(Path(EXPORT_DIR) / scope_key / f"v{version}")

@@ -153,21 +153,39 @@ def ask(request: AskRequest) -> dict[str, object]:
     }
 
 
+@app.post("/ui/ask")
+def ui_ask(request: AskRequest) -> dict[str, object]:
+    return ask(request)
+
+
 @app.get("/chat", response_class=HTMLResponse)
 def chat_ui() -> str:
     return """<!doctype html><html><body style='font-family:sans-serif;max-width:700px;margin:40px auto'>
     <h1>Knowledge Brain</h1><input id='q' style='width:75%' placeholder='Ask a question'><button onclick='ask()'>Ask</button>
     <pre id='a'></pre><script>
-    async function ask(){const q=document.querySelector('#q').value;const r=await fetch('/ask',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({query:q,limit:5})});document.querySelector('#a').textContent=JSON.stringify(await r.json(),null,2)}
+    async function ask(){const q=document.querySelector('#q').value;const r=await fetch('/ui/ask',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({query:q,limit:5})});document.querySelector('#a').textContent=JSON.stringify(await r.json(),null,2)}
     </script></body></html>"""
 
 
 @app.get("/expert-ui", response_class=HTMLResponse)
 def expert_ui() -> str:
     return """<!doctype html><html><body style='font-family:sans-serif;max-width:800px;margin:40px auto'>
-    <h1>Expert task queue</h1><pre id='tasks'>Loading...</pre><script>
-    fetch('/tasks').then(r=>r.json()).then(d=>document.querySelector('#tasks').textContent=JSON.stringify(d,null,2))
+    <h1>Expert task queue</h1><div id='tasks'>Loading...</div><script>
+    async function load(){const response=await fetch('/ui/tasks');const data=await response.json();const root=document.querySelector('#tasks');root.replaceChildren();for(const task of data.tasks){const section=document.createElement('section');const question=document.createElement('p');question.textContent=task.question;section.append(question);if(task.status==='open'){const answer=document.createElement('textarea');answer.placeholder='Expert answer';const author=document.createElement('input');author.placeholder='Your name';const button=document.createElement('button');button.textContent='Save answer';button.onclick=async()=>{const result=await fetch('/ui/tasks/'+task.id+'/answer',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({answer:answer.value,author:author.value})});if(result.ok)load()};section.append(answer,author,button)}else{const saved=document.createElement('p');saved.textContent='Answered by '+task.author+': '+task.answer;section.append(saved)}root.append(section)}}load()
     </script></body></html>"""
+
+
+@app.get("/ui/tasks")
+def ui_tasks() -> dict[str, object]:
+    return {"tasks": store.list_expert_tasks()}
+
+
+@app.post("/ui/tasks/{task_id}/answer")
+def ui_answer_task(task_id: int, request: ExpertAnswerRequest) -> dict[str, object]:
+    try:
+        return store.answer_expert_task(task_id, request.answer, request.author)
+    except KeyError:
+        raise HTTPException(status_code=404, detail="Expert task not found")
 
 
 @app.get("/articles/{article_id}", dependencies=[Depends(require_api_key)])

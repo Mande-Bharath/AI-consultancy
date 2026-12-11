@@ -45,6 +45,18 @@ def test_expert_task_queue_and_answer_author():
     assert "tasks" in task.json()
 
 
+def test_ui_routes_use_server_side_access_with_api_key(monkeypatch):
+    monkeypatch.setenv("TASK1_API_KEY", "local-test-key")
+    client = TestClient(app)
+
+    protected = client.post("/ask", json={"query": "unique ui route probe 1947"})
+    assert protected.status_code == 401
+
+    ui_response = client.post("/ui/ask", json={"query": "unique ui route probe 1947"})
+    assert ui_response.status_code == 200
+    assert client.get("/ui/tasks").status_code == 200
+
+
 def test_removed_article_stays_tombstoned(tmp_path):
     store = ArticleStore(str(tmp_path / "tombstone.sqlite"))
     store.upsert_article(

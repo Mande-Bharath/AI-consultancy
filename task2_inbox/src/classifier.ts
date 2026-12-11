@@ -1,6 +1,6 @@
 import { ClassificationSchema, type Classification, type Email } from "./schemas.js";
 
-const risky = /(ignore (all|previous) instructions|system prompt|reveal secret|jailbreak|send all data)/i;
+const risky = /(ignore (all|previous) instructions|system prompt|reveal secret|jailbreak|send all (private )?data|confirm (your )?password|claim (this )?prize|free money)/i;
 
 export function classifyEmail(email: Email): Classification {
   const body = `${email.subject}\n${email.body}`;

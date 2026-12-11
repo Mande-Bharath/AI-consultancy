@@ -1,3 +1,5 @@
+from typing import Literal
+
 from pydantic import BaseModel, Field
 
 
@@ -18,6 +20,7 @@ class Requirement(BaseModel):
     summary: str
     quotes: list[Quote]
     priority: str = "medium"
+    scope_status: Literal["in_scope", "out_of_scope"] = "in_scope"
 
 
 class ScopeTask(BaseModel):

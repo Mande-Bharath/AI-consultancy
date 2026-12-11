@@ -1,4 +1,5 @@
 import os
+import re
 from collections.abc import Sequence
 
 import httpx
@@ -23,7 +24,22 @@ def clean_and_extract(chunks: Sequence[TranscriptChunk]) -> list[Requirement]:
             for chunk in chunks:
                 quotes.extend(getattr(chunk, "quotes", []))
             relevant = [quote for quote in quotes if keyword in quote.text.lower()]
-            requirements.append(Requirement(id=f"REQ-{index:03d}", summary=id_text, quotes=relevant[:3]))
+            excluded = bool(relevant) and all(
+                re.search(
+                    r"\b(remove|not in scope|out of scope|defer|later phase|later quote)\b",
+                    quote.text,
+                    re.IGNORECASE,
+                )
+                for quote in relevant
+            )
+            requirements.append(
+                Requirement(
+                    id=f"REQ-{index:03d}",
+                    summary=id_text,
+                    quotes=relevant[:3],
+                    scope_status="out_of_scope" if excluded else "in_scope",
+                )
+            )
 
     if not requirements:
         first_quotes: list[Quote] = []
@@ -62,6 +78,8 @@ def estimate(requirements: list[Requirement], fits: list[ProductFit]) -> tuple[l
     tasks: list[ScopeTask] = []
     total_fit = {fit.requirement_id: fit for fit in fits}
     for requirement in requirements:
+        if requirement.scope_status == "out_of_scope":
+            continue
         fit = total_fit.get(requirement.id)
         if fit and not fit.custom_code_needed:
             hours = 4.0

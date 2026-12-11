@@ -60,6 +60,14 @@ class ScopeStore:
             ).fetchone()
         return Scope.model_validate_json(str(row["scope_json"])) if row else None
 
+    def get_version(self, scope_key: str, version: int) -> Scope | None:
+        with self.connection() as connection:
+            row = connection.execute(
+                "SELECT scope_json FROM scopes WHERE scope_key = ? AND version = ?",
+                (scope_key, version),
+            ).fetchone()
+        return Scope.model_validate_json(str(row["scope_json"])) if row else None
+
     def approve(self, scope_key: str, version: int, approver: str) -> dict[str, object]:
         with self.connection() as connection:
             cursor = connection.execute(
@@ -85,7 +93,9 @@ def diff_scopes(previous: Scope, current: Scope) -> ScopeDiff:
     added = [task_id for task_id in current_tasks.keys() - previous_tasks.keys()]
     removed = [task_id for task_id in previous_tasks.keys() - current_tasks.keys()]
 
-    previous_summaries = {requirement.summary for requirement in previous.requirements}
-    current_summaries = {requirement.summary for requirement in current.requirements}
-    out_of_scope = sorted(current_summaries - previous_summaries)
+    out_of_scope = sorted(
+        requirement.summary
+        for requirement in current.requirements
+        if requirement.scope_status == "out_of_scope"
+    )
     return ScopeDiff(changed=changed, added=added, removed=removed, out_of_scope=out_of_scope)

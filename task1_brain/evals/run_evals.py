@@ -39,7 +39,7 @@ def run() -> dict[str, object]:
         for case in CASES:
             result = retriever.search(str(case["question"]), 3)
             answerable = not bool(case["unanswerable"])
-            predicted_answerable = bool(result)
+            predicted_answerable = bool(result and float(str(result[0]["score"])) >= 0.35)
             if answerable == predicted_answerable:
                 quality = 1.0
             else:

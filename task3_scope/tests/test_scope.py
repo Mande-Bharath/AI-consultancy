@@ -54,7 +54,23 @@ def test_scope_diff_add_remove_and_out_of_scope():
 
     assert diff.added == ["TASK-2"]
     assert diff.removed == ["TASK-1"]
-    assert diff.out_of_scope == ["Mobile app"]
+    assert diff.out_of_scope == []
+
+
+def test_excluded_requirements_are_not_estimated_and_are_flagged():
+    transcript = """00:00 Client: Keep member accounts.
+00:10 Client: Remove custom domain setup from the launch scope.
+00:20 Client: Email notifications will be out of scope until a later quote."""
+    requirements = clean_and_extract(chunk_transcript(transcript))
+    fits = [
+        ProductFit(requirement_id=item.id, existing_setting="Platform setting", custom_code_needed=False)
+        for item in requirements
+    ]
+    tasks, _, _ = estimate(requirements, fits)
+
+    assert "Custom domain setup" in [item.summary for item in requirements if item.scope_status == "out_of_scope"]
+    assert "Email notifications" in [item.summary for item in requirements if item.scope_status == "out_of_scope"]
+    assert all("domain" not in task.name.lower() and "email" not in task.name.lower() for task in tasks)
 
 
 def test_approval_gate(tmp_path):
@@ -64,6 +80,58 @@ def test_approval_gate(tmp_path):
 
     assert store.get_latest("acme") is not None
     assert store.approve("acme", int(metadata["version"]), "Reviewer")["status"] == "ready_for_client"
+    assert store.get_version("acme", int(metadata["version"])) is not None
+
+
+def test_second_meeting_diff_marks_removed_and_out_of_scope_work():
+    first_requirements = clean_and_extract(
+        chunk_transcript(
+            "00:00 Client: Need members, billing, custom domains, and email notifications."
+        )
+    )
+    first_fits = [
+        ProductFit(requirement_id=item.id, existing_setting="Setting", custom_code_needed=False)
+        for item in first_requirements
+    ]
+    first_tasks, assumptions, risks = estimate(first_requirements, first_fits)
+    first = Scope(
+        client="Acme",
+        requirements=first_requirements,
+        product_fits=first_fits,
+        tasks=first_tasks,
+        assumptions=assumptions,
+        risks=risks,
+        proposal="First proposal",
+    )
+
+    follow_up_requirements = clean_and_extract(
+        chunk_transcript(
+            """00:00 Client: Keep member accounts and billing.
+00:20 Client: Remove custom domain setup from the launch scope.
+00:40 Client: Email notifications will be out of scope until a later quote."""
+        )
+    )
+    follow_up_fits = [
+        ProductFit(requirement_id=item.id, existing_setting="Setting", custom_code_needed=False)
+        for item in follow_up_requirements
+    ]
+    follow_up_tasks, assumptions, risks = estimate(follow_up_requirements, follow_up_fits)
+    follow_up = Scope(
+        client="Acme",
+        requirements=follow_up_requirements,
+        product_fits=follow_up_fits,
+        tasks=follow_up_tasks,
+        assumptions=assumptions,
+        risks=risks,
+        proposal="Updated proposal",
+    )
+
+    diff = diff_scopes(first, follow_up)
+
+    assert "TASK-002" in diff.removed
+    assert "TASK-006" in diff.removed
+    assert "Custom domain setup" in diff.out_of_scope
+    assert "Email notifications" in diff.out_of_scope
 
 
 def test_three_transcripts_exist():
